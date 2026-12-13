@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VendeBot para tu negocio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<style>
+  .pagina-tipo { max-width: 1080px; margin: 0 auto; padding: 1rem 1rem 4rem; }
+  .arriba { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem 0 1.4rem; flex-wrap: wrap; }
+  .logo { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.2rem; text-decoration: none; color: var(--texto); }
+  .logo::before { content: ""; display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; background: var(--marca); box-shadow: 0 0 12px var(--marca); margin-right: .5rem; }
+  .tipos { display: flex; gap: .35rem; flex-wrap: wrap; }
+  .tipos a { text-decoration: none; color: var(--suave); padding: .4rem .8rem; border-radius: 999px; border: 1px solid var(--borde); font-size: .88rem; }
+  .tipos a.activa { color: var(--marca); border-color: rgba(37,211,102,.45); background: var(--marca-claro); }
+  .heroe { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: center; padding: 1.5rem 0 2rem; }
+  .heroe h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; margin-bottom: .8rem; }
+  .heroe h1 em { font-style: normal; color: var(--naranja); }
+  .heroe p { color: var(--suave); font-size: 1.1rem; line-height: 1.55; }
+  .cta { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.3rem; }
+  .cta .btn { padding: .8rem 1.3rem; font-size: 1rem; }
+  .telefono { background: #0f0f0f; border: 1px solid var(--borde); border-radius: 28px; padding: 1rem; box-shadow: 0 30px 80px -30px rgba(37,211,102,.35); }
+  .telefono .cab { display: flex; gap: .6rem; align-items: center; padding-bottom: .7rem; border-bottom: 1px solid var(--borde); margin-bottom: .7rem; font-weight: 600; }
+  .telefono .cab span { width: 2rem; height: 2rem; border-radius: 50%; background: var(--marca-claro); display: grid; place-items: center; }
+  .telefono .mensajes { gap: .5rem; }
+  .ventajas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; margin: 1rem 0 2rem; }
+  .ventajas .tarjeta { font-weight: 600; } .ventajas .tarjeta::before { content: "✓"; color: var(--marca); margin-right: .5rem; }
+  .incluye { color: var(--suave); text-align: center; margin-top: 1rem; }
+  .cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin: .5rem 0 2.5rem; }
+  .cifras .tarjeta { text-align: center; } .cifras b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 2rem; color: var(--marca); }
+  .cifras span { color: var(--suave); font-size: .9rem; }
+  h2.seccion { font-size: clamp(1.5rem, 3.4vw, 2.2rem); text-align: center; margin: 3rem 0 1.2rem; }
+  .pasos3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+  .pasos3 .tarjeta b { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--naranja); color: #111; margin-bottom: .6rem; font-family: "Space Grotesk", sans-serif; }
+  .planes { display: grid; grid-template-columns: repeat(2, minmax(0, 380px)); justify-content: center; gap: 1rem; }
+  .plan { position: relative; padding: 1.6rem; } .plan.top { border-color: rgba(255,107,44,.6); box-shadow: 0 20px 60px -25px rgba(255,107,44,.5); }
+  .plan .precio { font-family: "Space Grotesk", sans-serif; font-size: 2.3rem; font-weight: 700; margin: .4rem 0; } .plan .precio small { font-size: 1rem; color: var(--suave); }
+  .plan ul { list-style: none; padding: 0; margin: 1rem 0 1.3rem; line-height: 1.9; } .plan li::before { content: "✓ "; color: var(--marca); }
+  .plan .sello { position: absolute; top: -.75rem; right: 1rem; background: var(--naranja); color: #111; font-weight: 700; font-size: .8rem; padding: .25rem .7rem; border-radius: 999px; }
+  .plan .btn { width: 100%; text-align: center; }
+  .faq { max-width: 760px; margin: 0 auto; } .faq details { border: 1px solid var(--borde); border-radius: 14px; padding: .9rem 1.1rem; margin-bottom: .6rem; background: var(--tarjeta); }
+  .faq summary { cursor: pointer; font-weight: 600; } .faq p { color: var(--suave); margin: .6rem 0 0; line-height: 1.55; }
+  .final { text-align: center; margin-top: 3rem; padding: 2.5rem 1rem; border-radius: 24px; background: radial-gradient(circle at 50% 0, rgba(255,107,44,.18), transparent 70%), var(--tarjeta); border: 1px solid var(--borde); }
+  /* Movimiento */
+  .aparece { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; } .aparece.visto { opacity: 1; transform: none; }
+  .burbuja.entra { animation: entra .35s ease both; } @keyframes entra { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+  .escribiendo { display: inline-flex; gap: 4px; padding: .7rem .9rem; } .escribiendo i { width: 7px; height: 7px; border-radius: 50%; background: var(--suave); animation: punto 1s infinite; }
+  .escribiendo i:nth-child(2) { animation-delay: .15s; } .escribiendo i:nth-child(3) { animation-delay: .3s; } @keyframes punto { 50% { opacity: .2; transform: translateY(-3px); } }
+  .telefono { animation: flota 6s ease-in-out infinite; } @keyframes flota { 50% { transform: translateY(-8px); } }
+  .btn.principal { animation: late 2.4s ease-in-out infinite; } @keyframes late { 50% { box-shadow: 0 0 0 8px rgba(255,107,44,.12); } }
+  .mensajes { min-height: 260px; }
+  @media (prefers-reduced-motion: reduce) { *, .aparece { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; } }
+  @media (max-width: 800px) { .heroe, .pasos3, .planes { grid-template-columns: 1fr; } .cifras { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main class="pagina-tipo">
+  <div class="arriba"><a class="logo" href="index.html">VendeBot</a><nav class="tipos" id="tipos"></nav></div>
+  <section class="heroe">
+    <div>
+      <p class="suave" id="para">Para tu negocio</p>
+      <h1 id="titulo"></h1>
+      <p id="sub"></p>
+      <div class="cta">
+        <a class="btn principal" id="probar" href="/registro">Probar 7 días gratis</a>
+        <a class="btn" href="https://wa.me/573053333307?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20VendeBot" target="_blank" rel="noopener">💬 Hablar por WhatsApp</a>
+      </div>
+    </div>
+    <div class="telefono"><div class="cab"><span>🤖</span>Tu negocio · en línea</div><div class="mensajes" id="chat"></div></div>
+  </section>
+  <section class="cifras aparece">
+    <div class="tarjeta"><b data-n="24">0</b><span>horas al día atendiendo</span></div>
+    <div class="tarjeta"><b data-n="5" data-pre="&lt;" data-suf=" s">0</b><span>en responder cada chat</span></div>
+    <div class="tarjeta"><b data-n="7">0</b><span>días gratis, sin tarjeta</span></div>
+    <div class="tarjeta"><b data-n="0" data-pre="$" data-fijo="1">$0</b><span>extra por la IA: va en tu plan</span></div>
+  </section>
+  <section class="ventajas aparece" id="ventajas"></section>
+
+  <h2 class="seccion aparece">Así de fácil empieza</h2>
+  <section class="pasos3">
+    <div class="tarjeta aparece"><b>1</b><h3>Creas tu cuenta</h3><p class="suave">Eliges tu tipo de negocio y cargas tu <span class="catalogo">catálogo</span> con precios y preguntas frecuentes.</p></div>
+    <div class="tarjeta aparece"><b>2</b><h3>Conectas tu WhatsApp</h3><p class="suave">Con el WhatsApp oficial de Meta. Te guiamos paso a paso (o lo hacemos por ti).</p></div>
+    <div class="tarjeta aparece"><b>3</b><h3>El bot atiende</h3><p class="suave" id="paso3"></p></div>
+  </section>
+
+  <h2 class="seccion aparece" id="planes">Planes sin sorpresas</h2>
+  <section class="planes">
+    <div class="tarjeta plan aparece"><h3>Básico</h3><div class="precio">$79.900 <small>/mes</small></div>
+      <ul><li>300 clientes atendidos al mes</li><li>IA incluida, sin costos extra</li><li>Panel, chats y reporte semanal</li><li>Respuestas rápidas y pasar a humano</li><li id="basico-extra" hidden></li></ul>
+      <a class="btn" data-plan="basico" href="/registro">Empezar gratis</a></div>
+    <div class="tarjeta plan top aparece"><span class="sello">Más elegido</span><h3>Pro</h3><div class="precio">$149.900 <small>/mes</small></div>
+      <ul id="pro-lista"><li>800 clientes atendidos al mes</li><li>Todo lo del Básico</li></ul>
+      <a class="btn principal" data-plan="pro" href="/registro">Empezar gratis</a></div>
+  </section>
+  <p class="incluye aparece">7 días gratis sin tarjeta. Si se te acaban los clientes del mes, compras más (+200 por $29.900). Cancelas cuando quieras.</p>
+
+  <h2 class="seccion aparece">Preguntas frecuentes</h2>
+  <section class="faq aparece" id="faq"></section>
+
+  <section class="final aparece">
+    <h2>¿Listo para que tu WhatsApp trabaje solo?</h2>
+    <p class="suave">Pruébalo 7 días. Si en ese tiempo no te trae resultados, no pagas.</p>
+    <div class="cta" style="justify-content:center"><a class="btn principal" id="probar2" href="/registro">Probar 7 días gratis</a></div>
+  </section>
+</main>
+<script type="module">
+import { TIPOS } from './tipos.js';
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const id = new URLSearchParams(location.search).get('tipo') || 'dropshipping';
+const tipo = TIPOS[id] ? id : 'dropshipping', t = TIPOS[tipo], l = t.landing;
+document.title = `VendeBot para ${t.corto.toLowerCase()}`;
+document.getElementById('tipos').innerHTML = Object.entries(TIPOS).map(([k, v]) => `<a href="para.html?tipo=${k}" class="${k === tipo ? 'activa' : ''}">${esc(v.corto)}</a>`).join('');
+document.getElementById('para').textContent = `● Para ${t.nombre.toLowerCase()}`;
+document.getElementById('titulo').innerHTML = `${esc(l.titulo.split(' ').slice(0, -2).join(' '))} <em>${esc(l.titulo.split(' ').slice(-2).join(' '))}</em>`;
+document.getElementById('sub').textContent = l.sub;
+document.getElementById('probar').href = `index.html?tipo=${tipo}&plan=pro#registro`;
+document.getElementById('ventajas').innerHTML = l.beneficios.map((x) => `<div class="tarjeta">${esc(x)}</div>`).join('');
+const reg = document.getElementById('probar').href;
+document.getElementById('probar2').href = reg;
+document.querySelectorAll('[data-plan]').forEach((a) => { a.href = reg.replace('plan=pro', 'plan=' + a.dataset.plan); });
+document.querySelectorAll('.catalogo').forEach((x) => { x.textContent = t.catalogo.toLowerCase(); });
+const QUE = { pedidos: 'Responde, suma el pedido, pide los datos y te lo deja listo en tu panel.', citas: 'Responde, muestra horas libres, agenda la cita y la recuerda el día antes.', interesados: 'Responde, filtra a cada interesado y le agenda la visita.' };
+document.getElementById('paso3').textContent = QUE[t.modo];
+const PRO = { pedidos: [t.dropi ? 'Orden automática en Dropi' : 'Cobro anticipado con Wompi (Nequi, PSE, tarjeta)', 'Compras reportadas a Meta (anuncios más baratos)', 'Recupera chats fríos solo'],
+  citas: ['Anticipo por Wompi para que no falten', 'Compras reportadas a Meta (anuncios más baratos)'],
+  interesados: ['Fichas de cada interesado', 'Visitas agendadas solas', 'Compras reportadas a Meta'] }[t.modo];
+if (t.modo === 'citas') { const x = document.getElementById('basico-extra'); x.hidden = false; x.textContent = 'Confirmación SÍ/NO y lista de espera'; }
+document.getElementById('pro-lista').innerHTML += PRO.map((x) => `<li>${esc(x)}</li>`).join('');
+const FAQ = [
+  ['¿Necesito saber de tecnología?', 'No. Llenas tu catálogo como un formulario y nosotros te guiamos para conectar WhatsApp. Si prefieres, te lo dejamos instalado.'],
+  ['¿Se me puede bloquear el WhatsApp?', 'No usamos trucos: funciona con el WhatsApp oficial de Meta (Cloud API), el mismo que usan las empresas grandes.'],
+  ['¿Tengo que pagar aparte la inteligencia artificial?', 'No. La IA va incluida en tu plan con un número de clientes al mes. Si necesitas más, compras un paquete extra.'],
+  ['¿Y si el cliente quiere hablar con una persona?', 'El bot te pasa el chat y te avisa en el panel. Tú respondes desde ahí y el bot no se mete.'],
+  { pedidos: ['¿Sirve para contra entrega?', 'Sí. Confirma cada pedido por WhatsApp antes de despachar y marca los que tienen riesgo de devolución.'],
+    citas: ['¿Y si la gente no llega a la cita?', 'El bot pide confirmación el día antes. Si cancelan, le ofrece el cupo a la lista de espera. Y puedes cobrar un anticipo.'],
+    interesados: ['¿Cómo sé quién está listo para comprar?', 'Cada interesado queda con lo que busca, zona y presupuesto. Ves primero a los nuevos y a los que pidieron visita.'] }[t.modo],
+];
+document.getElementById('faq').innerHTML = FAQ.map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('');
+
+// Movimiento: chat que se escribe solo, cifras que cuentan y secciones que aparecen al bajar.
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const caja = document.getElementById('chat');
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+async function animarChat() {
+  if (quieto) { caja.innerHTML = l.chat.map(([q, txt]) => `<div class="burbuja ${q === 'c' ? 'cliente' : 'bot'}">${esc(txt)}</div>`).join(''); return; }
+  for (;;) {
+    caja.innerHTML = '';
+    for (const [q, txt] of l.chat) {
+      if (q !== 'c') { const e = document.createElement('div'); e.className = 'burbuja bot escribiendo'; e.innerHTML = '<i></i><i></i><i></i>'; caja.append(e); await espera(1100); e.remove(); }
+      else await espera(700);
+      const b = document.createElement('div'); b.className = `burbuja entra ${q === 'c' ? 'cliente' : 'bot'}`; b.textContent = txt; caja.append(b);
+      await espera(900);
+    }
+    await espera(4000);
+  }
+}
+animarChat();
+const contar = (el) => {
+  const n = Number(el.dataset.n), pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+  if (quieto || el.dataset.fijo) { el.textContent = pre + n + suf; return; }
+  const t0 = performance.now();
+  const paso = (t) => { const k = Math.min(1, (t - t0) / 1200); el.textContent = pre + Math.round(n * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(paso); };
+  requestAnimationFrame(paso);
+};
+const ver = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('visto'); e.target.querySelectorAll('[data-n]').forEach(contar); ver.unobserve(e.target);
+}), { threshold: .15 });
+document.querySelectorAll('.aparece').forEach((el, k) => { el.style.transitionDelay = `${(k % 3) * 80}ms`; ver.observe(el); });
+</script>
+</body>
+</html>

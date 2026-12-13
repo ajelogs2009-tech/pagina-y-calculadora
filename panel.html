@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VendeBot · Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<section id="login" class="login" hidden>
+  <form id="form-login" class="tarjeta login-caja">
+    <h1>VendeBot</h1>
+    <p class="suave">Tu asesora de ventas por WhatsApp</p>
+    <label>Usuario<input name="usuario" autocomplete="username" required></label>
+    <label>Clave<input name="clave" type="password" autocomplete="current-password" required></label>
+    <button class="btn principal">Entrar</button>
+    <p id="login-error" class="error"></p>
+    <p class="suave">¿No tienes cuenta? <a href="/registro">Prueba 7 días gratis</a> · <a href="/manual" target="_blank" rel="noopener">Manual</a> · <a href="/" target="_top">Ver planes</a></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+<div style="background:#ff6b4a;color:#fff;text-align:center;padding:.4rem;font-weight:600;font-size:.9rem">Demo con datos de ejemplo: nada se envía a WhatsApp</div>
+  <header class="barra">
+    <strong id="tienda">VendeBot</strong>
+    <nav id="pestanas">
+      <button data-p="manual" class="pestana-manual">📘 Manual</button>
+      <button data-p="inicio" class="activa">🏠 Inicio</button>
+      <button data-p="chats">💬 Chats</button>
+      <button data-p="pedidos">📦 Pedidos</button>
+      <button data-p="agenda" hidden>📅 Agenda</button>
+      <button data-p="interesados" hidden>🙋 Interesados</button>
+      <button data-p="productos">🏷️ Productos</button>
+      <button data-p="numeros">📊 Números</button>
+      <button data-p="probar">🧪 Probar</button>
+      <button data-p="ajustes">⚙️ Ajustes</button>
+    </nav>
+  </header>
+
+  <div id="cuenta" class="cuenta" hidden></div>
+  <div id="creditos" class="cuenta" hidden></div>
+  <main>
+    <section id="p-manual" class="pagina" hidden>
+      <iframe class="marco-manual" title="Manual de VendeBot" loading="lazy"></iframe>
+    </section>
+
+    <section id="p-inicio" class="pagina">
+      <h2 id="saludo">Hola</h2>
+      <div id="kpis-hoy" class="kpis"></div>
+      <div class="tarjeta reporte" id="reporte"></div>
+      <div class="dos">
+        <div class="tarjeta"><h2>Para hacer hoy</h2><div id="hoy"></div></div>
+        <div class="tarjeta"><h2>Configura tu bot</h2><ol id="pasos" class="pasos"></ol></div>
+      </div>
+    </section>
+
+    <section id="p-chats" class="pagina" hidden>
+      <div class="filtros" id="filtro-chats">
+        <button data-v="" class="activa">Todos</button>
+        <button data-v="nuevo">Nuevos</button>
+        <button data-v="interesado">Interesados</button>
+        <button data-v="pedido">Con pedido</button>
+        <button data-v="novedad">Novedad</button>
+      </div>
+      <div class="dividido">
+        <ul id="lista-chats" class="lista"></ul>
+        <div id="conversacion" class="tarjeta conversacion"><p class="suave centro">Elige un chat para verlo</p></div>
+      </div>
+    </section>
+
+    <section id="p-pedidos" class="pagina" hidden>
+      <div class="encabezado"><div class="filtros" id="filtro-pedidos"></div><button class="btn chico" id="exportar-pedidos">⬇️ Descargar Excel</button></div>
+      <div id="lista-pedidos" class="rejilla"></div>
+    </section>
+
+    <section id="p-agenda" class="pagina" hidden>
+      <div class="encabezado"><h2>Agenda</h2><span class="suave">El bot solo ofrece horas libres según tu horario (Ajustes).</span></div>
+      <div id="lista-citas"></div>
+      <div id="lista-espera"></div>
+    </section>
+
+    <section id="p-interesados" class="pagina" hidden>
+      <div class="encabezado"><h2>Interesados</h2><span class="suave">Lo que busca cada persona que escribió.</span></div>
+      <div id="lista-interesados" class="rejilla"></div>
+    </section>
+
+    <section id="p-productos" class="pagina" hidden>
+      <div class="encabezado"><h2 id="titulo-catalogo">Productos</h2><button class="btn principal" id="nuevo-producto">+ Agregar producto</button></div>
+      <p class="suave">El bot vende solo lo que pongas aquí. Entre más preguntas frecuentes escribas, mejor responde.</p>
+      <div id="lista-productos" class="rejilla"></div>
+    </section>
+
+    <section id="p-numeros" class="pagina" hidden>
+      <div class="encabezado">
+        <h2>Números</h2>
+        <div class="filtros" id="filtro-dias"><button data-v="1" class="activa">Hoy</button><button data-v="7">7 días</button><button data-v="30">30 días</button></div>
+      </div>
+      <div id="alertas"></div>
+      <div id="kpis" class="kpis"></div>
+      <form id="form-gasto" class="tarjeta en-linea">
+        <strong>Gasto en anuncios</strong>
+        <input type="date" name="fecha" required>
+        <input type="number" name="valor" min="0" step="100" placeholder="Ej: 15000" required>
+        <button class="btn">Guardar</button>
+        <span class="suave">Cópialo del Administrador de anuncios para ver tu costo por compra.</span>
+      </form>
+      <div id="estados" class="tarjeta"></div>
+    </section>
+
+    <section id="p-probar" class="pagina" hidden>
+      <div class="encabezado"><h2>Probar el bot</h2><button class="btn" id="reiniciar-prueba">Empezar de nuevo</button></div>
+      <p class="suave">Escribe como si fueras un cliente. Es la misma IA y el mismo catálogo, pero nada sale por WhatsApp y los pedidos de prueba no se guardan.</p>
+      <div class="tarjeta conversacion simulador">
+        <div class="mensajes" id="prueba-mensajes"></div>
+        <form class="responder" id="form-prueba"><input name="texto" placeholder="Ej: Estoy interesado en la faja" autocomplete="off"><button class="btn principal">Enviar</button></form>
+      </div>
+    </section>
+
+    <section id="p-ajustes" class="pagina" hidden>
+      <form id="form-ajustes" class="tarjeta formulario">
+        <h2>Tu bot</h2>
+        <label>Tipo de negocio<select name="tipo"></select></label>
+        <label>Nombre de la tienda<input name="nombre"></label>
+        <label>Nombre de la asesora (así se presenta el bot)<input name="asesora"></label>
+        <label>Instrucciones extra para el bot<textarea name="instrucciones" rows="4" placeholder="Ej: Despachamos de lunes a sábado. No enviamos a San Andrés."></textarea></label>
+        <label class="check"><input type="checkbox" name="recuperar_chats"> Escribirle otra vez a quien preguntó y no compró (una sola vez)</label>
+        <label class="check"><input type="checkbox" name="confirmar_pedidos"> Confirmar cada pedido por WhatsApp antes de despachar (el cliente responde SÍ o NO; si dice NO se cancela solo)</label>
+        <label>Respuestas rápidas para cuando atiendes tú (una por línea)<textarea name="respuestas" rows="4" placeholder="Su pedido va en camino, le llega en 2 a 5 días hábiles.&#10;¿Me confirma su dirección completa con barrio?&#10;La transportadora lo llamará antes de llegar."></textarea></label>
+
+        <h2>WhatsApp oficial <span id="est-wa" class="chip"></span></h2>
+        <label>Identificador del número (Phone number ID)<input name="wa_phone_number_id"></label>
+        <label>Identificador de la cuenta de WhatsApp Business (WABA ID)<input name="wa_business_account_id"></label>
+        <label>Token de acceso permanente<input name="wa_token" type="password" placeholder="Déjalo vacío para no cambiarlo"></label>
+        <label>Clave secreta de la app (App Secret)<input name="wa_app_secret" type="password" placeholder="Déjalo vacío para no cambiarlo"></label>
+        <p class="suave" id="datos-webhook"></p>
+        <p><a href="guia.html" target="_blank" rel="noopener">📗 Guía paso a paso para conectar WhatsApp</a></p>
+        <label>Plantilla para avisos de pedido<input name="plantilla_estado"></label>
+
+        <h2>Reporte de compras a Meta <span id="est-meta" class="chip"></span></h2>
+        <label>ID del conjunto de datos (Dataset ID)<input name="meta_dataset_id"></label>
+        <label>Token de la API de Conversiones<input name="meta_capi_token" type="password" placeholder="Déjalo vacío para no cambiarlo"></label>
+
+        <fieldset id="ajustes-agenda" class="sin-borde" hidden>
+          <h2>Horario de atención (agenda)</h2>
+          <div class="dias" id="agenda-dias"></div>
+          <div class="tres">
+            <label>Abre<input name="agenda_inicio" type="time"></label>
+            <label>Cierra<input name="agenda_fin" type="time"></label>
+            <label>Cada cita dura<select name="agenda_duracion"><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hora</option><option value="90">1 h 30</option><option value="120">2 horas</option></select></label>
+          </div>
+        </fieldset>
+
+        <fieldset id="ajustes-anticipo" class="sin-borde" hidden>
+          <h2>Cobrar anticipo con Wompi (plan Pro) <span id="est-wompi" class="chip"></span></h2>
+          <p class="suave">Después de agendar o pedir, el bot le manda al cliente un link para pagar con Nequi, PSE o tarjeta. La plata llega a TU cuenta Wompi. Al pagar, la cita queda confirmada sola. Déjalo en 0 para no cobrar.</p>
+          <label>Valor del anticipo (pesos)<input name="anticipo" type="number" min="0" step="1000" placeholder="Ej: 20000"></label>
+          <label>Llave pública de Wompi<input name="wompi_pub" placeholder="pub_prod_..."></label>
+          <label>Secreto de integridad<input name="wompi_integridad" type="password" placeholder="Déjalo vacío para no cambiarlo"></label>
+          <label>Secreto de eventos (para confirmar pagos solos)<input name="wompi_eventos" type="password" placeholder="Déjalo vacío para no cambiarlo"></label>
+          <p class="suave">En Wompi → Desarrolladores → URL de eventos, pon: <b><span id="url-wompi">tu-dominio</span>/webhook/wompi</b></p>
+        </fieldset>
+
+        <fieldset id="ajustes-dropi" class="sin-borde">
+        <h2>Dropi (beta) <span id="est-dropi" class="chip"></span></h2>
+        <p class="suave">En Dropi ve a Integraciones y genera tu token. Con esto el bot crea la orden solo. Si algo falla, el pedido queda para copiar a mano como siempre.</p>
+        <label>Token de integración de Dropi<input name="dropi_key" type="password" placeholder="Déjalo vacío para no cambiarlo"></label>
+        <label>Dirección de la API (solo si Dropi te da otra)<input name="dropi_url" placeholder="https://api.dropi.co"></label>
+        <label class="check"><input type="checkbox" name="dropi_auto"> Crear las órdenes en Dropi automáticamente</label>
+        <div class="en-linea"><button type="button" class="btn" id="probar-dropi">Probar conexión con Dropi</button></div>
+        </fieldset>
+
+        <div class="en-linea"><button class="btn principal">Guardar cambios</button><span id="ajustes-ok" class="suave"></span></div>
+      </form>
+      <form id="form-clave" class="tarjeta formulario">
+        <h2>Cambiar clave</h2>
+        <label>Clave actual<input name="actual" type="password" autocomplete="current-password" required></label>
+        <label>Clave nueva (mínimo 8)<input name="nueva" type="password" autocomplete="new-password" minlength="8" required></label>
+        <div class="en-linea"><button class="btn">Cambiar clave</button></div>
+      </form>
+      <div class="en-linea"><button id="salir" class="btn">Cerrar sesión</button>
+        <a class="btn" href="/manual" target="_blank" rel="noopener">📘 Manual</a>
+        <a class="btn" href="https://wa.me/573053333307?text=Hola%2C%20necesito%20ayuda%20con%20VendeBot" target="_blank" rel="noopener">💬 Ayuda por WhatsApp</a></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg-producto">
+  <form id="form-producto" method="dialog" class="formulario">
+    <h2>Producto</h2>
+    <input type="hidden" name="id">
+    <label>Nombre<input name="nombre" required></label>
+    <div class="calc">
+      <label>Costo del proveedor en Dropi<input name="costo" type="number" min="0" step="100" placeholder="Ej: 127000"></label>
+      <button type="button" class="btn" id="calc-precio">Calcular precio</button>
+      <span id="calc-nota" class="suave">Costo + 20.000 envío + 35.000 ganancia, terminado en 900</span>
+    </div>
+    <div class="tres">
+      <label>Precio 1 unidad<input name="precio_1" type="number" min="0" step="100" required></label>
+      <label>Total combo 2<input name="precio_2" type="number" min="0" step="100"></label>
+      <label>Total combo 3<input name="precio_3" type="number" min="0" step="100"></label>
+    </div>
+    <label>ID del producto en Dropi (para crear la orden sola)<input name="dropi_id" inputmode="numeric" placeholder="Opcional"></label>
+    <label>Descripción y beneficios<textarea name="descripcion" rows="4" placeholder="Qué problema resuelve, materiales, tallas, garantía…"></textarea></label>
+    <label>Preguntas frecuentes<textarea name="preguntas" rows="5" placeholder="¿Sirve para…? Sí, …&#10;¿Cuánto demora? 2 a 5 días hábiles"></textarea></label>
+    <label class="check"><input type="checkbox" name="activo" checked> Activo (el bot lo ofrece)</label>
+    <fieldset class="medios">
+      <legend>Fotos, videos y PDF</legend>
+      <p class="suave" id="medios-nota">El bot los envía por WhatsApp al presentar el producto o cuando el cliente pide verlo. Fotos JPG o PNG (hasta 5 MB), videos MP4 (hasta 16 MB), PDF (hasta 30 MB).</p>
+      <div id="medios-lista" class="medios-lista"></div>
+      <label class="btn subir" id="medios-subir">+ Agregar archivos<input type="file" id="medios-input" multiple accept="image/jpeg,image/png,video/mp4,video/3gpp,application/pdf" hidden></label>
+    </fieldset>
+    <div class="en-linea"><button class="btn principal" value="guardar">Guardar</button><button class="btn" value="cancelar" formnovalidate>Cancelar</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-estado">
+  <form id="form-estado" method="dialog" class="formulario">
+    <h2>Cambiar estado</h2>
+    <input type="hidden" name="id">
+    <label>Estado<select name="estado"></select></label>
+    <label>Número de guía<input name="guia"></label>
+    <label>Transportadora<input name="transportadora" placeholder="Envía, Interrapidísimo, Coordinadora"></label>
+    <p class="suave">Si el estado tiene aviso, el bot le escribe al cliente solo.</p>
+    <div class="en-linea"><button class="btn principal" value="guardar">Guardar y avisar</button><button class="btn" value="cancelar" formnovalidate>Cancelar</button></div>
+  </form>
+</dialog>
+
+<div id="aviso" class="toast" hidden></div>
+<script src="demo.js" type="module"></script>
+<script src="app.js" type="module"></script>
+</body>
+</html>

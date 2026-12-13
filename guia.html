@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de instalación de VendeBot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<style>
+  .manual { max-width: 860px; margin: 0 auto; padding: 1.2rem 1rem 4rem; line-height: 1.6; }
+  .portada { padding: 2.2rem 0 1rem; }
+  .portada h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.1; }
+  .portada h1 span { color: var(--naranja); }
+  .portada p { color: var(--suave); font-size: 1.05rem; max-width: 620px; }
+  .indice { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 1.5rem; }
+  .indice a { text-decoration: none; padding: .35rem .75rem; border-radius: 999px; border: 1px solid var(--borde); color: var(--texto); font-size: .88rem; background: #141414; }
+  .indice a:hover { border-color: var(--marca); color: var(--marca); }
+  section.paso { margin: 1rem 0; scroll-margin-top: 1rem; }
+  section.paso h2 { display: flex; gap: .6rem; align-items: center; font-size: 1.3rem; }
+  .num { flex: none; width: 2rem; height: 2rem; border-radius: 10px; display: grid; place-items: center; background: var(--marca-claro); color: var(--marca); font-size: 1rem; box-shadow: inset 0 0 0 1px rgba(37,211,102,.35); }
+  ol, ul { padding-left: 1.2rem; } li { margin: .25rem 0; }
+  .tip { border-left: 3px solid var(--naranja); background: rgba(255,107,44,.08); padding: .6rem .8rem; border-radius: 0 10px 10px 0; margin: .7rem 0; }
+  .ojo { border-left: 3px solid var(--peligro); background: var(--peligro-claro); padding: .6rem .8rem; border-radius: 0 10px 10px 0; margin: .7rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+  td, th { padding: .55rem .5rem; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: top; }
+  th { color: var(--suave); font-weight: 600; font-size: .82rem; }
+  b.v { color: var(--marca); } b.n { color: var(--naranja); }
+  .pie { text-align: center; color: var(--suave); margin-top: 2rem; }
+  .embebido .pie { display: none; } .embebido { background-attachment: scroll; }
+  .captura { border: 2px dashed #3a3a3a; border-radius: 12px; padding: 1.4rem 1rem; text-align: center; color: var(--suave); margin: .7rem 0; background: rgba(255,255,255,.02); font-size: .9rem; }
+  .captura.video { padding: 3rem 1rem; border-color: rgba(255,107,44,.5); color: var(--naranja); }
+  code { background: #1f1f1f; padding: .1rem .4rem; border-radius: 6px; font-size: .9em; }
+  .copiar { display: block; background: #0f0f0f; border: 1px solid var(--borde); border-radius: 10px; padding: .6rem .8rem; margin: .5rem 0; white-space: pre-wrap; font-size: .9rem; }
+</style>
+<script>if (window.top !== window.self) document.documentElement.classList.add('embebido');</script>
+</head>
+<body>
+<main class="manual">
+  <div class="portada">
+    <p class="suave">● Guía de instalación</p>
+    <h1>Conecta tu WhatsApp <span>paso a paso</span></h1>
+    <p>Así conectas tu número a VendeBot con la API oficial de WhatsApp de Meta. Te toma unos 30 minutos y solo se hace una vez.</p>
+  </div>
+  <div class="captura video">🎬 Video del proceso completo (pendiente)</div>
+
+  <nav class="indice">
+    <a href="#antes">0. Antes de empezar</a><a href="#portafolio">1. Portafolio</a><a href="#app">2. App</a><a href="#numero">3. Número</a>
+    <a href="#token">4. Token</a><a href="#secreto">5. Clave secreta</a><a href="#webhook">6. Webhook</a><a href="#vendebot">7. VendeBot</a>
+    <a href="#pago">8. Pago y plantilla</a><a href="#activa">9. Activar y probar</a>
+  </nav>
+
+  <section class="paso tarjeta" id="antes">
+    <h2><span class="num">0</span>Antes de empezar</h2>
+    <ul>
+      <li>Una <b>SIM nueva</b> que reciba SMS o llamadas. Ese número <b>no puede</b> tener WhatsApp instalado (si lo tiene, borra la cuenta desde la app primero).</li>
+      <li>Tu Facebook personal (solo para entrar a Meta, no se publica nada).</li>
+      <li>Una tarjeta débito o crédito para los mensajes que cobra Meta.</li>
+      <li>Tu cuenta de VendeBot abierta en otra pestaña, en <b>Ajustes</b>.</li>
+    </ul>
+    <div class="tip">Meta a veces cambia el nombre o el lugar de los botones. Si algo no aparece igual, busca la opción con un nombre parecido o escríbenos.</div>
+  </section>
+
+  <section class="paso tarjeta" id="portafolio">
+    <h2><span class="num">1</span>Crea tu portafolio comercial</h2>
+    <ol>
+      <li>Entra a <b>business.facebook.com</b> con tu Facebook.</li>
+      <li>Crea un portafolio comercial con el nombre de tu tienda y tu correo.</li>
+    </ol>
+    <div class="captura">📷 Captura pendiente: pantalla de crear portafolio</div>
+  </section>
+
+  <section class="paso tarjeta" id="app">
+    <h2><span class="num">2</span>Crea la app en Meta para desarrolladores</h2>
+    <ol>
+      <li>Entra a <b>developers.facebook.com</b> → <b>Mis apps</b> → <b>Crear app</b>.</li>
+      <li>Ponle un nombre (por ejemplo, "Bot de Mi Tienda").</li>
+      <li>En el caso de uso elige el de <b>WhatsApp</b> (conectarse con clientes por WhatsApp).</li>
+      <li>Escoge el portafolio que creaste en el paso 1 y termina.</li>
+    </ol>
+    <div class="captura">📷 Captura pendiente: elegir el caso de uso de WhatsApp</div>
+  </section>
+
+  <section class="paso tarjeta" id="numero">
+    <h2><span class="num">3</span>Agrega y verifica tu número</h2>
+    <ol>
+      <li>En tu app ve a <b>WhatsApp → Configuración de la API</b>.</li>
+      <li>Toca <b>Agregar número de teléfono</b>. Llena el nombre que verán tus clientes (el de tu tienda) y la categoría.</li>
+      <li>Escribe el número de la SIM y verifica con el código que llega por SMS o llamada.</li>
+      <li>Elige tu número en la lista y copia estos dos datos:
+        <ul><li><b>Identificador del número de teléfono</b> (Phone number ID)</li><li><b>Identificador de la cuenta de WhatsApp Business</b> (WABA ID)</li></ul></li>
+    </ol>
+    <div class="captura">📷 Captura pendiente: dónde están el Phone number ID y el WABA ID</div>
+  </section>
+
+  <section class="paso tarjeta" id="token">
+    <h2><span class="num">4</span>Saca el token permanente</h2>
+    <p>El token que sale en la página de la API vence en 24 horas. Necesitas uno que no venza:</p>
+    <ol>
+      <li>En <b>business.facebook.com</b> ve a <b>Configuración → Usuarios → Usuarios del sistema</b> → <b>Agregar</b>. Ponle un nombre y rol <b>Administrador</b>.</li>
+      <li>Toca <b>Asignar activos</b>: tu app (control total) y tu cuenta de WhatsApp (control total).</li>
+      <li>Toca <b>Generar token</b>, elige tu app, caducidad <b>Nunca</b> y marca los permisos <code>whatsapp_business_messaging</code> y <code>whatsapp_business_management</code>.</li>
+      <li>Copia el token y guárdalo. Meta solo lo muestra una vez.</li>
+    </ol>
+    <div class="captura">📷 Captura pendiente: usuario del sistema y permisos del token</div>
+    <div class="ojo">El token es como la clave de tu WhatsApp. No lo mandes por chat ni lo publiques. Solo pégalo en VendeBot.</div>
+  </section>
+
+  <section class="paso tarjeta" id="secreto">
+    <h2><span class="num">5</span>Copia la clave secreta de la app</h2>
+    <ol>
+      <li>En tu app ve a <b>Configuración de la app → Básica</b>.</li>
+      <li>En <b>Clave secreta de la app</b> toca <b>Mostrar</b> y cópiala.</li>
+    </ol>
+    <div class="captura">📷 Captura pendiente: clave secreta de la app</div>
+  </section>
+
+  <section class="paso tarjeta" id="webhook">
+    <h2><span class="num">6</span>Conecta el webhook (para que los mensajes lleguen al bot)</h2>
+    <ol>
+      <li>En VendeBot, <b>Ajustes → WhatsApp oficial</b>, verás la <b>URL</b> y el <b>Token de verificación</b>.</li>
+      <li>En tu app ve a <b>WhatsApp → Configuración</b> → <b>Webhook</b> → <b>Editar</b>. Pega la URL y el token de verificación, y toca <b>Verificar y guardar</b>.</li>
+      <li>En los campos del webhook, busca <b>messages</b> y toca <b>Suscribirse</b>.</li>
+    </ol>
+    <div class="captura">📷 Captura pendiente: webhook verificado y campo messages suscrito</div>
+  </section>
+
+  <section class="paso tarjeta" id="vendebot">
+    <h2><span class="num">7</span>Pega todo en VendeBot</h2>
+    <p>En <b>Ajustes → WhatsApp oficial</b> llena:</p>
+    <ul>
+      <li><b>Phone number ID</b> y <b>WABA ID</b> (paso 3)</li>
+      <li><b>Token de acceso permanente</b> (paso 4)</li>
+      <li><b>Clave secreta de la app</b> (paso 5)</li>
+    </ul>
+    <p>Toca <b>Guardar cambios</b>. Al lado de "WhatsApp oficial" debe salir <b class="v">Conectado</b>.</p>
+    <div class="captura">📷 Captura pendiente: Ajustes de VendeBot con WhatsApp conectado</div>
+  </section>
+
+  <section class="paso tarjeta" id="pago">
+    <h2><span class="num">8</span>Método de pago y plantilla de avisos</h2>
+    <ol>
+      <li>En <b>WhatsApp Manager</b> (desde business.facebook.com) agrega tu tarjeta en <b>Configuración de pago</b>. Meta cobra unos pocos pesos por algunos mensajes. Los chats que llegan por tus anuncios a WhatsApp son gratis.</li>
+      <li>Ve a <b>Plantillas de mensajes → Crear plantilla</b>. Categoría <b>Utilidad</b>, nombre <code>actualizacion_pedido</code>, idioma <b>Español</b>, y este texto:
+        <span class="copiar">Hola {{1}}, actualización de tu pedido: {{2}}. Gracias por tu compra.</span>
+        La plantilla debe terminar en texto, no en {{2}}, o Meta la rechaza.</li>
+      <li>Envíala a revisión. Cuando la aprueben, VendeBot la usa sola para avisar la guía y la entrega aunque hayan pasado más de 24 horas.</li>
+    </ol>
+    <div class="captura">📷 Captura pendiente: plantilla actualizacion_pedido aprobada</div>
+  </section>
+
+  <section class="paso tarjeta" id="activa">
+    <h2><span class="num">9</span>Activa la app y prueba</h2>
+    <ol>
+      <li>En <b>Configuración de la app → Básica</b> pon una URL de política de privacidad (puede ser la de tu tienda) y cambia la app a modo <b>Activo</b>.</li>
+      <li>Desde otro celular, escríbele a tu número nuevo: "Hola, quiero información".</li>
+      <li>El bot debe responder en segundos y el chat aparece en la pestaña <b>Chats</b>.</li>
+    </ol>
+    <div class="captura">📷 Captura pendiente: primera respuesta del bot en el celular</div>
+    <div class="tip"><b>¿No responde?</b> Revisa: el número en Meta debe decir "Conectado", el webhook debe estar verificado con <b>messages</b> suscrito y en VendeBot debe decir <b>Conectado</b>. Si el número sale "Pendiente", escríbenos y lo activamos contigo.</div>
+  </section>
+
+  <p class="pie centro"><a href="https://wa.me/573053333307?text=Hola%2C%20necesito%20ayuda%20para%20conectar%20mi%20WhatsApp%20a%20VendeBot" target="_blank" rel="noopener">💬 ¿Te trabaste? Escríbenos por WhatsApp</a></p>
+</main>
+</body>
+</html>

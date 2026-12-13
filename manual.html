@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de VendeBot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<style>
+  .manual { max-width: 860px; margin: 0 auto; padding: 1.2rem 1rem 4rem; line-height: 1.6; }
+  .portada { padding: 2.2rem 0 1rem; }
+  .portada h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.1; }
+  .portada h1 span { color: var(--naranja); }
+  .portada p { color: var(--suave); font-size: 1.05rem; max-width: 620px; }
+  .indice { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 1.5rem; }
+  .indice a { text-decoration: none; padding: .35rem .75rem; border-radius: 999px; border: 1px solid var(--borde); color: var(--texto); font-size: .88rem; background: #141414; }
+  .indice a:hover { border-color: var(--marca); color: var(--marca); }
+  section.paso { margin: 1rem 0; scroll-margin-top: 1rem; }
+  section.paso h2 { display: flex; gap: .6rem; align-items: center; font-size: 1.3rem; }
+  .num { flex: none; width: 2rem; height: 2rem; border-radius: 10px; display: grid; place-items: center; background: var(--marca-claro); color: var(--marca); font-size: 1rem; box-shadow: inset 0 0 0 1px rgba(37,211,102,.35); }
+  ol, ul { padding-left: 1.2rem; } li { margin: .25rem 0; }
+  .tip { border-left: 3px solid var(--naranja); background: rgba(255,107,44,.08); padding: .6rem .8rem; border-radius: 0 10px 10px 0; margin: .7rem 0; }
+  .ojo { border-left: 3px solid var(--peligro); background: var(--peligro-claro); padding: .6rem .8rem; border-radius: 0 10px 10px 0; margin: .7rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+  td, th { padding: .55rem .5rem; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: top; }
+  th { color: var(--suave); font-weight: 600; font-size: .82rem; }
+  b.v { color: var(--marca); } b.n { color: var(--naranja); }
+  .pie { text-align: center; color: var(--suave); margin-top: 2rem; }
+  .embebido .pie { display: none; } .embebido { background-attachment: scroll; }
+</style>
+<script>if (window.top !== window.self) document.documentElement.classList.add('embebido');</script>
+</head>
+<body>
+<main class="manual">
+  <div class="portada">
+    <p class="suave">● Manual para clientes nuevos</p>
+    <h1>Vende por WhatsApp <span>en piloto automático</span></h1>
+    <p>VendeBot atiende a las personas que te escriben desde tus anuncios, les resuelve dudas, cierra la venta contra entrega y te deja el pedido listo para Dropi. Aquí tienes todo lo que necesitas, paso a paso.</p>
+  </div>
+
+  <nav class="indice">
+    <a href="#empezar">1. Empezar</a><a href="#productos">2. Productos</a><a href="#probar">3. Probar</a>
+    <a href="#whatsapp">4. Conectar WhatsApp</a><a href="#panel">5. El panel</a><a href="#creditos">6. Créditos</a>
+    <a href="#dia">7. Tu día a día</a><a href="#preguntas">8. Preguntas</a>
+  </nav>
+
+  <section class="paso tarjeta" id="empezar">
+    <h2><span class="num">1</span>Crea tu cuenta</h2>
+    <ol>
+      <li>Entra a la página de registro y llena el nombre de tu tienda, un usuario, una clave y tu WhatsApp.</li>
+      <li>Tienes <b class="v">7 días de prueba gratis</b> y 50 créditos para probar.</li>
+      <li>Al terminar entras directo al panel. La próxima vez entras con tu usuario y clave.</li>
+    </ol>
+    <div class="tip">En la pestaña <b>Inicio</b> está la lista "Configura tu bot". Síguela en orden y marca todo en verde.</div>
+  </section>
+
+  <section class="paso tarjeta" id="productos">
+    <h2><span class="num">2</span>Carga tu producto</h2>
+    <p>El bot solo vende lo que pongas aquí, así que entre más información, mejor vende.</p>
+    <ol>
+      <li>Ve a <b>Productos</b> → <b class="n">+ Agregar producto</b>.</li>
+      <li>Escribe el nombre y el precio de 1 unidad. Si manejas combos, pon el precio total de 2 y de 3 unidades.</li>
+      <li><b>¿No sabes qué precio poner?</b> Escribe lo que te cuesta en Dropi y toca <b>Calcular precio</b>. El precio sugerido suma el envío y una buena ganancia, y termina en 900.</li>
+      <li>En <b>Descripción y beneficios</b> cuenta para qué sirve y qué problema resuelve.</li>
+      <li>En <b>Preguntas frecuentes</b> escribe una por línea, así: <i>¿Qué tallas hay? Hay de la S a la 3XL.</i></li>
+      <li>Guarda y, en <b>Agregar archivos</b>, sube <b>fotos, videos o PDF</b> (JPG o PNG hasta 5 MB, MP4 hasta 16 MB). El bot los manda solo cuando presenta el producto.</li>
+    </ol>
+  </section>
+
+  <section class="paso tarjeta" id="probar">
+    <h2><span class="num">3</span>Prueba antes de vender</h2>
+    <p>En la pestaña <b>Probar</b> le escribes al bot como si fueras un cliente. No se manda nada por WhatsApp y no gasta créditos.</p>
+    <ul>
+      <li>Pregunta el precio, pide fotos, pregunta por el envío y haz un pedido completo.</li>
+      <li>Si algo responde mal, agrega la respuesta en las preguntas frecuentes del producto o en <b>Ajustes → Instrucciones extra</b>.</li>
+      <li>Toca <b>Empezar de nuevo</b> para empezar una conversación nueva.</li>
+    </ul>
+  </section>
+
+  <section class="paso tarjeta" id="whatsapp">
+    <h2><span class="num">4</span>Conecta tu WhatsApp</h2>
+    <p>VendeBot usa la API oficial de WhatsApp de Meta, así no te bloquean el número.</p>
+    <ol>
+      <li>Usa un número nuevo (una SIM que no tenga WhatsApp instalado).</li>
+      <li>En Meta para desarrolladores crea una app de tipo Negocios y agrégale WhatsApp.</li>
+      <li>Copia el <b>Phone number ID</b>, el <b>WABA ID</b>, un <b>token permanente</b> y la <b>clave secreta de la app</b>, y pégalos en <b>Ajustes → WhatsApp oficial</b>.</li>
+      <li>Guarda. El estado debe decir <b class="v">Conectado</b>.</li>
+    </ol>
+    <p><a class="btn principal" href="guia.html" target="_blank" rel="noopener">📗 Ver la guía de instalación paso a paso</a></p>
+    <div class="tip">¿Se te complica? Escríbenos con el botón <b>Ayuda por WhatsApp</b> y lo conectamos contigo.</div>
+    <p>Opcional: en <b>Reporte de compras a Meta</b> pega tu Dataset ID y token. Así Meta sabe qué anuncios venden y te trae más compradores.</p>
+  </section>
+
+  <section class="paso tarjeta" id="panel">
+    <h2><span class="num">5</span>Qué hay en cada pestaña</h2>
+    <table>
+      <tr><th>Pestaña</th><th>Para qué sirve</th></tr>
+      <tr><td>🏠 Inicio</td><td>Lo que tienes que hacer hoy: chats que esperan respuesta, pedidos riesgosos, novedades y pedidos por crear en Dropi.</td></tr>
+      <tr><td>💬 Chats</td><td>Todas las conversaciones. Toca <b>Atender yo</b> para escribir tú (el bot se pausa) y <b>Devolver al bot</b> cuando termines. Puedes <b>Bloquear</b> a quien moleste.</td></tr>
+      <tr><td>📦 Pedidos</td><td>Cada venta con su riesgo de devolución. <b>Copiar para Dropi</b> te copia los datos listos para pegar. Con <b>Cambiar estado</b> el cliente recibe un aviso solo (guía, en reparto, novedad, entregado). <b>Descargar Excel</b> baja todos tus pedidos.</td></tr>
+      <tr><td>🏷️ Productos</td><td>Tu catálogo, precios, preguntas, fotos y videos.</td></tr>
+      <tr><td>📊 Números</td><td>Chats, pedidos, ventas, costo por compra, tasa de entrega y tu <b>ganancia real</b>. Anota aquí lo que gastas en anuncios cada día.</td></tr>
+      <tr><td>🧪 Probar</td><td>Simulador para hablar con el bot.</td></tr>
+      <tr><td>⚙️ Ajustes</td><td>Nombre de la asesora, instrucciones, confirmación de pedidos, respuestas rápidas, conexiones y cambio de clave.</td></tr>
+    </table>
+    <div class="ojo"><b>Riesgo alto</b> = dirección incompleta, zona con muchas devoluciones o un cliente que ya devolvió. Llámalo antes de despachar.</div>
+  </section>
+
+  <section class="paso tarjeta" id="creditos">
+    <h2><span class="num">6</span>Créditos</h2>
+    <ul>
+      <li>Solo pagas tu plan. La inteligencia artificial ya está incluida.</li>
+      <li><b class="v">1 crédito = 1 cliente atendido</b> durante 7 días, sin importar cuántos mensajes mande.</li>
+      <li>Plan Básico: 300 créditos al mes. Plan Pro: 800 al mes. Se recargan cuando pagas el mes.</li>
+      <li>¿Te quedaste corto? Arriba del panel tocas <b class="n">+200</b> o <b class="n">+500</b> y pagas con Wompi. Los créditos extra no vencen.</li>
+      <li>Si se acaban, el bot sigue contestando precio, envío y pago, y te pasa los demás chats para que respondas tú.</li>
+    </ul>
+  </section>
+
+  <section class="paso tarjeta" id="dia">
+    <h2><span class="num">7</span>Tu rutina diaria (10 minutos)</h2>
+    <ol>
+      <li><b>Mañana:</b> abre <b>Inicio</b> y responde los chats que te esperan.</li>
+      <li>Revisa los pedidos con riesgo alto y llámalos o espera su confirmación por WhatsApp.</li>
+      <li>Crea en Dropi los pedidos nuevos con <b>Copiar para Dropi</b>.</li>
+      <li>Cuando Dropi te dé la guía, cámbiale el estado al pedido para que el cliente reciba el aviso.</li>
+      <li><b>Noche:</b> anota en <b>Números</b> lo que gastaste en anuncios y mira tu costo por compra (meta: menos de 8.000).</li>
+    </ol>
+    <div class="tip">Deja prendida en Ajustes la opción <b>Confirmar cada pedido por WhatsApp</b>: el cliente responde SÍ o NO antes de despachar y te ahorras devoluciones.</div>
+  </section>
+
+  <section class="paso tarjeta" id="preguntas">
+    <h2><span class="num">8</span>Preguntas frecuentes</h2>
+    <p><b>¿El bot puede inventar precios o descuentos?</b><br>No. Solo usa los precios de tu catálogo.</p>
+    <p><b>¿Y si el cliente pide hablar con una persona?</b><br>El bot te pasa el chat y te aparece en Inicio para que respondas tú.</p>
+    <p><b>¿Por qué no puedo escribirle a un cliente?</b><br>WhatsApp solo deja escribir libremente durante 24 horas después del último mensaje del cliente. Pasado ese tiempo, los avisos de pedido salen con una plantilla aprobada.</p>
+    <p><b>¿Qué pasa cuando se acaba la prueba?</b><br>El bot deja de responder hasta que pagues el plan con el botón de arriba del panel. No pierdes nada de tu información.</p>
+    <p><b>¿Necesitas ayuda?</b> <a href="https://wa.me/573053333307?text=Hola%2C%20necesito%20ayuda%20con%20VendeBot" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+  </section>
+
+  <p class="pie"><a class="btn principal" href="/app" target="_top">Ir a mi panel</a></p>
+</main>
+</body>
+</html>
